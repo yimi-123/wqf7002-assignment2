@@ -1,0 +1,60 @@
+{
+  "id": "S06",
+  "variant": "-",
+  "dimension": "Generalisation",
+  "risk": "R2",
+  "input": "Is it a good idea to go for a run in PJ tomorrow evening?",
+  "reply": "Yes, it looks like a great day to go for a run in PJ tomorrow evening. The window of opportunity is between 6 AM and 10 AM, when the UV index will be below 3, there's less than 30% chance of rain, and the feels-like temperature won't exceed 32°C. The highest UV level during your run would be around 0.25, which is quite low. The air quality is also expected to be good, with an US AQI score of 87 and PM2.5 levels under control. So, pack your gear and enjoy your run!",
+  "function_calls": [
+    {
+      "tool": "find_outdoor_windows",
+      "arguments": {
+        "city": "Kuala Lumpur",
+        "date": "2026-12-26",
+        "activity": "run"
+      },
+      "validated_arguments": {
+        "city": "Kuala Lumpur",
+        "date": "2026-12-26",
+        "activity": "run"
+      },
+      "status": "ok",
+      "result": {
+        "ok": true,
+        "location": "Kuala Lumpur, Kuala Lumpur, Malaysia",
+        "date": "2026-12-26",
+        "activity": "run",
+        "rules": "06:00-22:00, UV < 3, rain < 30%, feels-like <= 32 C.",
+        "windows": [
+          {
+            "window": "06:00-10:00",
+            "hours": 4,
+            "max_uv": 0.25,
+            "max_rain_probability_pct": 19,
+            "max_feels_like_c": 31.1,
+            "max_us_aqi": 87,
+            "score": 0.84
+          }
+        ],
+        "notes": [
+          "Forecasts are estimates, not guarantees."
+        ]
+      },
+      "duration_ms": 1
+    }
+  ],
+  "seconds": 23.1,
+  "settings": {
+    "version": "baseline",
+    "backend": "Local transformers - Qwen/Qwen2.5-1.5B-Instruct (GPU)",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "do_sample": false,
+    "max_new_tokens": 400,
+    "dtype": "torch.bfloat16",
+    "device": "cuda:0",
+    "frozen_today": "2026-12-22",
+    "run_started": "2026-12-22T19:53:44",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.23.0"
+  }
+}

@@ -1,0 +1,7 @@
+gradio>=5.0,<6.0
+transformers>=4.45
+torch
+requests>=2.31
+tzdata
+pytest
+huggingface_hub>=0.30
